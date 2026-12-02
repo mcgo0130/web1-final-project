@@ -9,13 +9,37 @@
     --space-small: 10px;
     --space-medium: 25px;
 
-    --text-small: 0.875rem;
-    --text-base: 1rem;
+    --text-small: 0.5rem;
+    --text-base: 0.75rem;
     --text-large: 1.25rem;
     --heading-3: 1.375rem;
-    --heading-2: 1.75rem;
-    --heading-1: 2.5rem;
+    --heading-2: 2.5rem;
+    --heading-1: 2.75rem;
+
+    --heading-1-weight: 700;
+    --heading-2-weight: 700;
+    --heading-3-weight: 700;
 }
+
+h1 {
+    font-size: var(--heading-1);
+    font-weight: var(--heading-1-weight);
+}
+
+h2 {
+    font-size: var(--heading-2);
+    font-weight: var(--heading-2-weight);
+}
+
+h3 {
+    font-size: var(--heading-3);
+    font-weight: var(--heading-3-weight);
+}
+
+p {
+    font-size: var(--text-base);
+}
+
 
 body {
         font-family: "Open Sans", sans-serif;
@@ -138,19 +162,17 @@ header form > input {
     flex-direction: column;
     align-items: flex-start; /*stops the button from stretching the full width of the band*/
     gap: var(--space-small);
-    padding: var(--space-medium);
+    padding-block: var(--space-medium); /*top bottom*/
+    padding-inline: var(--space-small); /*left right*/
     background-color: rgb(34 34 34 / 0.7); /*same as --dark at 70% opacity, lower the last number to see more of the image*/
     color: var(--light);
 }
 
 .landing h1 {
-    font-size: var(--heading-1);
-    font-weight: 700;
     line-height: 1.1; /*tightens the space between lines when the title wraps*/
 }
 
 .landing p {
-    font-size: var(--text-base);
     line-height: 1.5;
 }
 
@@ -174,15 +196,33 @@ header form > input {
     fill: currentColor; /*the arrow uses whatever the text color is, so it follows hover changes too*/
 }
 
+.about {
+    background-color: var(--secondary);
+    padding-block: var(--space-small);
+}
+
+.about h2 {
+    margin-block: var(--space-small); /*top bottom*/
+}
+
+.about p {
+    margin-bottom: var(--space-small);
+}
+
+.services {
+    padding-block: var(--space-small);
+}
+
 @media (min-width: 760px) { /*computer sizing*/
     :root {
         --space-small: 20px;
         --space-medium: 75px;
 
-        --text-medium: 1rem;
+        --text-small: 0.5rem;
+        --text-base: 1rem;
         --text-large: 1.5rem;
         --heading-3: 1.75rem;
-        --heading-2: 2.5rem;
+        --heading-2: 3rem;
         --heading-1: 4rem;
     }
 
@@ -233,6 +273,32 @@ header form > input {
 
     .landing .button {
         padding-inline: var(--space-small);
-        font-size: var(--text-medium);
+        font-size: var(--text-base);
+    }
+
+    .about > .container {
+        display: grid; /*turns on grid only for desktop*/
+        grid-template-columns: 1fr 1fr; /*two equal columns, image on the left and text on the right*/
+        grid-template-rows: auto auto 1fr; /*h2 and first p get their own height, the last row takes any leftover*/
+        column-gap: var(--space-small); /*space between the image and the text*/
+        align-items: start; /*stops the text from stretching to fill its rows*/
+    }
+
+    .about img {
+        grid-column: 1; /*left column*/
+        grid-row: 1 / span 3; /*starts at row 1 and goes down 3 rows, so it sits beside the h2 and both paragraphs*/
+        width: 100%; /*fills its column*/
+        height: 100%; /*fills the 3 rows instead of using its natural height*/
+        object-fit: cover; /*crops the extra instead of stretching the image*/
+        align-self: stretch; /*cancels the align-items: start for just the image*/
+    }
+
+    .about h2,
+    .about p {
+        grid-column: 2; /*right column, the grid puts each one in the next free row on its own*/
+    }
+
+    .about h2 {
+        margin-top: 0;
     }
 }
