@@ -256,7 +256,7 @@ header form > input {
 }
 
 .cta {
-    background-image: url(/media/vision.jpg);
+    background-image: url(../media/vision.jpg);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -507,7 +507,7 @@ footer a {
     .services article {
         grid-column: span 2; /*every card takes 2 of the 6 columns by default, which gives the row of 3*/
         margin-bottom: 0; /*the grid gap handles the spacing now, so this would double it*/
-        display: flex; /*replaces the flow-root from mobile, flex also stops the margins collapsing*/
+        display: flex; /*replaces the flow-root from mobile*/
         flex-direction: column;
     }
 
@@ -516,9 +516,9 @@ footer a {
     }
 
     .services article a {
-        width: auto; /*cancels the mobile width of 40%, so the button fills the card like your reference*/
-        margin-top: auto; /*pushes the button to the bottom so the buttons line up when the text lengths differ*/
-        padding-block: var(--space-small)
+        width: auto; /*cancels the mobile width of 40%, so the button fills the card*/
+        margin-top: auto; /*pushes the button to the bottom*/
+        padding-block: var(--space-small);
     }
 
     .cta .container > a {
