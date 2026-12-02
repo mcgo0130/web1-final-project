@@ -1,0 +1,109 @@
+:root {
+    --primary: #c78c06;
+    --primary-dark: #976b05;
+    --secondary: #ffe6ac;
+    --dark: #222;
+    --darker: #1b1b1b;
+    --light: white;
+
+    --space-small: 10px;
+    --space-medium: 25px;
+}
+
+body {
+        font-family: "Open Sans", sans-serif;
+}
+
+header {
+    background-color: var(--dark);
+    color: var(--primary);
+    padding-top: var(--space-small);
+    padding-bottom: var(--space-small);
+}
+
+header img {
+    width: 75px;
+}
+
+.container {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: var(--space-medium);
+}
+
+header > .container {
+    display: flex;
+    align-items: center;
+}
+
+header > div > nav { /*this is header specific because a nav can be found in footers*/
+    display:flex ;
+    align-items: center;
+}
+
+header > .container > nav > a:first-of-type {
+    background-color: var(--primary);
+    color: var(--dark);
+}
+
+header > .container > nav > a:first-of-type:hover {
+    background-color: var(--primary-dark);
+}
+
+header > .container > nav > a:hover {
+    background-color: var(--darker);
+}
+
+body > .container { /*stops the direct container under body from adding the white spacing on mobile*/
+    padding-inline: 0;
+}
+
+header form {
+    display: flex;
+    flex-direction: row;
+}
+
+header form > button {
+    outline: 1px solid var(--primary);
+    box-sizing: border-box;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header form > button:hover {
+    background: var(--darker);
+}
+
+header form > button svg {
+    fill: var(--primary);
+}
+
+@media (min-width: 760px) { /*computer sizing*/
+    :root {
+        --space-small: 20px;
+        --space-medium: 75px;
+    }
+
+    body > .container { /*creates the max width for pc*/
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: var(--space-medium); /*padding for the left and right*/
+    }
+
+    header > .container {
+        gap: calc(var(--space-small)*2); /*gap between logo and nav*/
+    }
+
+    header > .container > nav > a{
+        width: 100px;
+        padding-block: 10px; /*padding for the top and bottom*/
+        text-align: center;
+    }
+
+    header form > input {
+        padding-block: 10px; /*padding for the top and bottom*/
+        padding-inline: 5px; /*padding for the left and right*/
+    }
+}
