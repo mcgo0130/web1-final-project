@@ -22,23 +22,41 @@ header {
 }
 
 header img {
-    width: 75px;
+    width: auto; /*this and the height are to fix a black line appearing between the logo and home*/
+    height: 74px;
+    display: block;
 }
 
 .container {
     max-width: 1200px;
     margin-inline: auto;
-    padding-inline: var(--space-medium);
+    padding-inline: var(--space-small);
 }
 
 header > .container {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+}
+
+header > .container > a {
+    background-color: var(--primary);
+    margin-bottom: -1px; /*this is to work with the line issue mentioned in the img*/
 }
 
 header > div > nav { /*this is header specific because a nav can be found in footers*/
     display:flex ;
     align-items: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+header > .container > nav > a {
+    width: 100%;
+    text-align: center;
+}
+
+header > .container > nav > a, header form > input {
+        padding-block: 10px; /*padding for the top and bottom*/
 }
 
 header > .container > nav > a:first-of-type {
@@ -61,6 +79,7 @@ body > .container { /*stops the direct container under body from adding the whit
 header form {
     display: flex;
     flex-direction: row;
+    width: 100%; /*gives more space for the search to take up*/
 }
 
 header form > button {
@@ -80,10 +99,20 @@ header form > button svg {
     fill: var(--primary);
 }
 
+header form > input {
+    width: 100%;
+}
+
 @media (min-width: 760px) { /*computer sizing*/
     :root {
         --space-small: 20px;
         --space-medium: 75px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: var(--space-medium);
     }
 
     body > .container { /*creates the max width for pc*/
@@ -92,8 +121,14 @@ header form > button svg {
         padding-inline: var(--space-medium); /*padding for the left and right*/
     }
 
+    header > div > nav {
+        flex-direction: row;
+    }
+
     header > .container {
         gap: calc(var(--space-small)*2); /*gap between logo and nav*/
+        flex-direction: row;
+        justify-content: space-evenly;
     }
 
     header > .container > nav > a{
@@ -102,8 +137,16 @@ header form > button svg {
         text-align: center;
     }
 
+    header form {
+        flex: 1; /*creates room for input to stretch*/
+        width: auto; /*form only takes the space of its contents*/
+    }
+
     header form > input {
         padding-block: 10px; /*padding for the top and bottom*/
         padding-inline: 5px; /*padding for the left and right*/
+        width: auto; /*just to counteract the mobile 100% width which shrinks the search*/
+        flex: 1; /* the input stretches, the button keeps its size */
+        min-width: 0;
     }
 }
