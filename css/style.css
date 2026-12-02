@@ -19,6 +19,7 @@
     --heading-1-weight: 700;
     --heading-2-weight: 700;
     --heading-3-weight: 700;
+    --heading-4-weight: 700;
 }
 
 h1 {
@@ -34,6 +35,11 @@ h2 {
 h3 {
     font-size: var(--heading-3);
     font-weight: var(--heading-3-weight);
+}
+
+h4 {
+    font-size: var(--text-base);
+    font-weight: var(--heading-4-weight);
 }
 
 p {
@@ -241,8 +247,162 @@ header form > input {
     width: 40%;
 }
 
+.services article a:hover {
+    background-color: var(--darker);
+}
+
 .services article svg {
     fill: var(--light);
+}
+
+.cta {
+    background-image: url(/media/vision.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: #222222;
+    color: var(--light); /*sets text color to this through inheritance*/
+    padding-block: var(--space-small); /*top right padding*/
+}
+
+.cta .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-small);
+}
+
+.cta .container > a {
+    background-color: rgb(34 34 34 / 0.7);
+    outline: 1px solid var(--primary);
+    display: flex; /*to allign the svg*/
+    align-items: center;
+    justify-content: center;
+    width: 35%;
+    font-size:var(--text-base) ;
+    padding-block: var(--space-small); /*top and bottom padding*/
+}
+
+.cta .container > a:hover {
+    background-color: rgb(34 34 34 / 0.8);
+}
+
+.cta .container > a svg {
+    fill: var(--light);
+}
+
+.team {
+    padding-block: var(--space-small); /*top bottom*/
+}
+
+.team-member {
+    background-color: var(--secondary);
+    margin-bottom: var(--space-small);
+    display: flow-root; /*makes the article contain its children's margins, so the anchor's bottom margin stays inside the background*/
+}
+
+.team-member img {
+    width: 100%;
+}
+
+.team-member__info {
+    padding-inline: var(--space-small); /*left right padding*/
+    padding-block: calc(var(--space-small)*2); /*top bottom, it's doubled because it looks as such in the image*/
+}
+
+.team-member__info h4{
+    border-bottom: 2px solid var(--primary);
+    margin-bottom: var(--space-small);
+}
+
+.contact {
+    padding-block: var(--space-small);
+}
+
+.contact > .container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-small);
+}
+
+.contact__location {
+    order: 1; /*goes after the hours on mobile*/
+}
+
+.contact h3 {
+    margin-bottom: var(--space-small);
+}
+
+.contact__hours h3 {
+    font-size: 1.375rem; /*stays the mobile size, it's smaller in the image*/
+}
+
+.contact label,
+.contact input,
+.contact textarea {
+    font-size: var(--text-base);
+}
+
+.contact input,
+.contact textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box; /*so the padding doesn't make it wider than 100%*/
+    padding: 5px;
+    border: 1px solid var(--dark);
+    margin-bottom: var(--space-small); /*space before the next label*/
+}
+
+.contact textarea {
+    resize: vertical;
+}
+
+.contact .button {
+    background-color: var(--dark);
+    color: var(--primary);
+    font-size: var(--text-base);
+    padding: 5px var(--space-small); /*top bottom, left right*/
+}
+
+.contact .button:hover {
+    background-color: var(--darker);
+}
+.contact iframe {
+    display: block; /*removes the gap under the map*/
+    width: 100%;
+    height: 200px;
+    border: 0;
+}
+
+.contact table {
+    width: 100%;
+    border-collapse: collapse; /*single lines between cells*/
+}
+
+.contact th,
+.contact td {
+    border: 1px solid var(--dark);
+    padding: var(--space-small);
+    font-size: var(--text-base);
+    text-align: left;
+}
+
+.contact th {
+    background-color: var(--secondary);
+    text-align: center;
+}
+
+footer {
+    background-color: var(--dark);
+    color: var(--primary);
+    padding-block: var(--space-small);
+}
+
+footer p {
+    font-size: var(--text-base);
+}
+
+footer a {
+    text-decoration: underline;
 }
 
 @media (min-width: 760px) { /*computer sizing*/
@@ -359,5 +519,48 @@ header form > input {
         width: auto; /*cancels the mobile width of 40%, so the button fills the card like your reference*/
         margin-top: auto; /*pushes the button to the bottom so the buttons line up when the text lengths differ*/
         padding-block: var(--space-small)
+    }
+
+    .cta .container > a {
+        width: 25%;
+    }
+
+    .team-member {
+    display: grid; /*image and info side by side*/
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /*equal halves, padding can't change them*/
+    margin-bottom: 0; /*no space between the two*/
+    }
+
+    .team-member img {
+        height: 100%;
+        object-fit: cover; /*crops to fit, no stretching*/
+    }
+
+    .team-member--reverse img {
+        grid-column: 2; /*image on the right*/
+        grid-row: 1;
+    }
+
+    .team-member--reverse .team-member__info {
+        grid-column: 1; /*info on the left*/
+        grid-row: 1;
+    }
+
+    .contact > .container {
+        display: grid; /*replaces the mobile flex*/
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); /*message left, location right, equal halves*/
+    }
+
+    .contact h2,
+    .contact__hours {
+        grid-column: 1 / -1; /*takes the whole row*/
+    }
+
+    .contact__location {
+        order: 0; /*resets the mobile order so it goes back next to the message*/
+    }
+
+    .contact iframe {
+        height: 440px;
     }
 }
