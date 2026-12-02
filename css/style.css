@@ -424,10 +424,9 @@ footer a {
         padding-inline: var(--space-medium);
     }
 
-    body > .container { /*creates the max width for pc*/
-        max-width: 1200px;
-        margin-inline: auto;
-        padding-inline: var(--space-medium); /*padding for the left and right*/
+    body > .container { /*the wrapper no longer limits the width, each section's own container holds the content at 1200px*/
+        max-width: none; /*takes off the 1200px cap so the backgrounds can go full width*/
+        padding-inline: 0; /*the inner containers already have their own padding*/
     }
 
     header > div > nav {
