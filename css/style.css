@@ -8,6 +8,13 @@
 
     --space-small: 10px;
     --space-medium: 25px;
+
+    --text-small: 0.875rem;
+    --text-base: 1rem;
+    --text-large: 1.25rem;
+    --heading-3: 1.375rem;
+    --heading-2: 1.75rem;
+    --heading-1: 2.5rem;
 }
 
 body {
@@ -103,10 +110,80 @@ header form > input {
     width: 100%;
 }
 
+.landing {
+    position: relative; /*the image positions itself against this section*/
+    isolation: isolate; /*keeps the image's z-index of -1 inside this section so it doesn't fall behind the whole page*/
+    display: flex;
+    align-items: center; /*centers the dark band vertically so the photo shows above and below it*/
+    min-height: 600px; /*the section needs its own height since the image no longer gives it one*/
+    padding-block: var(--space-medium);
+}
+
+.landing > img {
+    position: absolute; /*takes the image out of the flow so the text can sit on top of it*/
+    inset: 0; /*shorthand for top, right, bottom and left all being 0, so it fills the section*/
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /*fills the space without stretching the image, extra gets cropped*/
+    z-index: -1; /*puts the image behind the text*/
+}
+
+.landing > .container {
+    width: 100%; /*needed now that the section is a flex container, otherwise it shrinks to its content*/
+    padding-inline: 0; /*lets the dark band go edge to edge on mobile*/
+}
+
+.landing__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /*stops the button from stretching the full width of the band*/
+    gap: var(--space-small);
+    padding: var(--space-medium);
+    background-color: rgb(34 34 34 / 0.7); /*same as --dark at 70% opacity, lower the last number to see more of the image*/
+    color: var(--light);
+}
+
+.landing h1 {
+    font-size: var(--heading-1);
+    font-weight: 700;
+    line-height: 1.1; /*tightens the space between lines when the title wraps*/
+}
+
+.landing p {
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+
+.landing .button {
+    display: inline-flex; /*puts the text and the arrow side by side*/
+    align-items: center; /*keeps the arrow lined up with the middle of the text*/
+    gap: var(--space-small); /*space between the text and the arrow*/
+    font-size: var(--text-large);
+    padding: var(--space-small) var(--space-medium);
+    background-color: var(--primary);
+    color: var(--dark);
+}
+
+.landing .button:hover {
+    background-color: var(--primary-dark);
+}
+
+.landing .button svg {
+    width: 1em; /*em makes the arrow scale with the button's text size*/
+    height: 1em;
+    fill: currentColor; /*the arrow uses whatever the text color is, so it follows hover changes too*/
+}
+
 @media (min-width: 760px) { /*computer sizing*/
     :root {
         --space-small: 20px;
         --space-medium: 75px;
+
+        --text-medium: 1rem;
+        --text-large: 1.5rem;
+        --heading-3: 1.75rem;
+        --heading-2: 2.5rem;
+        --heading-1: 4rem;
     }
 
     .container {
@@ -148,5 +225,14 @@ header form > input {
         width: auto; /*just to counteract the mobile 100% width which shrinks the search*/
         flex: 1; /* the input stretches, the button keeps its size */
         min-width: 0;
+    }
+
+    .landing > .container {
+        padding-inline: var(--space-medium) ; /*padding for the left and right to allign with the spacing for everything across the page*/
+    }
+
+    .landing .button {
+        padding-inline: var(--space-small);
+        font-size: var(--text-medium);
     }
 }
